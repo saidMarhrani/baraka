@@ -86,4 +86,12 @@ public class Basket {
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private Merchant merchant;
+
+    public boolean isAvailable() {
+        LocalDateTime now = LocalDateTime.now();
+        return this.availableQuantity > 0
+                && this.status == BasketStatus.AVAILABLE
+                && now.isAfter(this.pickupStart)
+                && now.isBefore(this.pickupEnd);
+    }
 }

@@ -67,4 +67,9 @@ public class User {
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private Merchant merchant;
+
+    public boolean isMerchant() {
+        return UserRole.MERCHANT.equals(this.role);
+    }
+
 }
